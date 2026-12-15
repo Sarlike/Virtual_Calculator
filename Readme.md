@@ -1,41 +1,72 @@
 # Virtual Hand Gesture Calculator
 
-A touchless, gesture-controlled calculator built with **Python**, **OpenCV**, and **MediaPipe**.  
-This project allows users to perform calculations (basic and scientific) by pinching their **thumb** and **index finger** over a virtual button interface — no mouse or keyboard required.
+A real-time, touchless calculator controlled with hand gestures. The application uses a webcam, MediaPipe hand landmarks, and OpenCV to detect a pinch between the thumb and index finger and translate it into calculator input.
 
-![Demo video](Demo.mp4)  
-*(Above: Screen recording of the project in action)*
+[Watch the demo video](Demo.mp4)
 
----
+## Highlights
 
-##  Features
-- **Touchless Operation** — Perform calculations without physically touching a device.
-- **Hand Tracking with MediaPipe** — Real-time detection of thumb and index finger positions.
-- **Pinch Gesture Control** — Select buttons by pinching your fingers together.
-- **Basic & Scientific Modes** — Switch between modes for more functionality.
-- **Side-by-Side Layout** — Camera feed on the left, calculator interface on the right.
-- **Visual Feedback** — Highlighted buttons when clicked.
+- Tracks 21 hand landmarks in real time with MediaPipe.
+- Uses pinch-distance detection for touchless button selection.
+- Supports basic arithmetic and scientific functions.
+- Provides visual feedback for button presses.
+- Runs locally with a standard webcam.
 
----
+## Tech stack
 
-## Real-World Applications
-- **Contactless Interfaces** for public kiosks, hospitals, or labs (reducing contamination risk).
-- **Assistive Technology** for people with limited mobility.
-- **AR/VR Integration** for immersive experiences.
+- Python
+- OpenCV
+- MediaPipe
+- NumPy
 
----
+## Run locally
 
-## Tech Stack
-- **Python 3.x**
-- **OpenCV** — UI rendering and camera handling.
-- **MediaPipe** — Hand detection and landmark tracking.
-- **NumPy** — Image array manipulation.
-- **Math Module** — Scientific calculations.
+### 1. Clone the repository
 
----
+```bash
+git clone https://github.com/Sarlike/Virtual_Calculator.git
+cd Virtual_Calculator
+```
 
-## How to Run
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/virtual-hand-calculator.git
-   cd virtual-hand-calculator
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+```bash
+python V_calculator.py
+```
+
+A webcam is required. Performance may vary with lighting, camera position, and background clutter.
+
+## How it works
+
+1. MediaPipe identifies the hand and its landmarks in each webcam frame.
+2. The application measures the distance between the thumb and index fingertip.
+3. A pinch inside a displayed button triggers the corresponding calculator action.
+4. OpenCV renders the camera feed, calculator interface, and interaction feedback.
+
+## Potential applications
+
+The interaction pattern can support contactless kiosks, accessibility tools, laboratory interfaces, and gesture-controlled prototypes.
